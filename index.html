@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مسابقة الفرق التفاعلية المباشرة</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #131b33;
+      --card-2: #1b2647;
+      --primary: #38bdf8;
+      --primary-dark: #0284c7;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #172554 0%, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 16px 20px;
+      border-radius: 16px;
+      margin-bottom: 18px;
+    }
+
+    .brand h1 {
+      font-size: 1.35rem;
+      color: var(--primary);
+    }
+
+    .brand p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .role-switch {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #061224;
+    }
+
+    .btn-secondary {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #052e16;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-warning {
+      background: var(--warning);
+      color: #1c1917;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 18px;
+    }
+
+    @media (max-width: 820px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 8px;
+    }
+
+    .card-title h2 {
+      font-size: 1.1rem;
+    }
+
+    .badge {
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--primary);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .question-box {
+      background: var(--card-2);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .timer-bar-wrap {
+      width: 100%;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 12px 0;
+    }
+
+    .timer-bar {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, var(--success), var(--warning), var(--danger));
+      transition: width 0.2s linear;
+    }
+
+    .question-text {
+      font-size: 1.25rem;
+      font-weight: 800;
+      line-height: 1.5;
+      margin-top: 6px;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 560px) {
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .option-btn {
+      text-align: right;
+      background: #22305c;
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 1rem;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #293b70;
+    }
+
+    .option-btn.correct {
+      background: rgba(34, 197, 94, 0.22);
+      border-color: var(--success);
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    input, select {
+      width: 100%;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+    }
+
+    .list-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--card-2);
+      padding: 11px 14px;
+      border-radius: 12px;
+      margin-bottom: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .team-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rank {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .rank-1 { background: #eab308; color: #1c1917; }
+    .rank-2 { background: #cbd5e1; color: #0f172a; }
+    .rank-3 { background: #d97706; color: #fff; }
+
+    .score {
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 1rem;
+    }
+
+    .status-note {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-top: 8px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .action-mini {
+      display: flex;
+      gap: 6px;
+    }
+
+    .action-mini button {
+      padding: 6px 10px;
+      font-size: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>⚡ مسابقة الفرق التفاعلية المباشرة</h1>
+        <p>نسخة جاهزة للنشر على GitHub Pages — شاشة عرض + هواتف قادة المجموعات + نقاط السرعة</p>
+      </div>
+      <div class="role-switch">
+        <button id="tabHost" class="btn-primary" onclick="switchRole('host')">🖥️ الشاشة الكبيرة / المضيف</button>
+        <button id="tabLeader" class="btn-secondary" onclick="switchRole('leader')">📱 قائد مجموعة</button>
+      </div>
+    </header>
+
+    <div class="grid">
+      <!-- العمود الأيسر/الرئيسي: عرض السؤال أو شاشة قائد المجموعة -->
+      <div>
+        <!-- واجهة المضيف والشاشة الكبيرة -->
+        <section id="hostView" class="card">
+          <div class="card-title">
+            <h2>تحكم المضيف وعرض السؤال</h2>
+            <span class="badge" id="roomCodeBadge">الغرفة: QUIZ26</span>
+          </div>
+
+          <div class="question-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <span class="badge" id="qCounter">السؤال 1 من 4</span>
+              <span id="timeLeftText" style="font-weight:800; color:var(--warning);">الوقت: 15ث</span>
+            </div>
+            <div class="timer-bar-wrap">
+              <div class="timer-bar" id="timerBar"></div>
+            </div>
+            <div class="question-text" id="hostQuestionText">اضغط "بدء السؤال" لفتح الجولة أمام الفرق المقبولة</div>
+            <div class="options-grid" id="hostOptionsGrid"></div>
+          </div>
+
+          <div class="controls-row">
+            <button class="btn-success" onclick="startQuestion()">▶️ بدء / إعادة السؤال</button>
+            <button class="btn-warning" onclick="revealAnswer()">✅ إظهار الإجابة وحسم الجولة</button>
+            <button class="btn-primary" onclick="nextQuestion()">⏭️ السؤال التالي</button>
+            <button class="btn-secondary" onclick="resetGame()">🔄 تصفير النقاط</button>
+          </div>
+
+          <p class="status-note" id="hostStatus">
+            نظام النقاط: إجابة صحيحة تمنح حتى 1000 نقطة حسب سرعة الإجابة قبل انتهاء الوقت.
+          </p>
+        </section>
+
+        <!-- واجهة قائد المجموعة -->
+        <section id="leaderView" class="card hidden">
+          <div class="card-title">
+            <h2>واجهة قائد المجموعة</h2>
+            <span class="badge" id="leaderAdmissionBadge">غير منضم</span>
+          </div>
+
+          <div id="joinBox">
+            <label for="teamNameInput" class="status-note">اسم المجموعة / الفريق:</label>
+            <input type="text" id="teamNameInput" placeholder="مثال: فريق النسور" maxlength="25" />
+            <button class="btn-primary" style="width:100%;" onclick="requestJoin()">طلب الانضمام إلى الغرفة</button>
+          </div>
+
+          <div id="leaderGameBox" class="hidden">
+            <div class="question-box">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <strong id="leaderTeamTitle">فريقي</strong>
+                <span class="score" id="leaderScoreText">0 نقطة</span>
+              </div>
+              <p class="status-note" id="leaderStateMsg">في انتظار بدء السؤال من المضيف...</p>
+              <div class="question-text" id="leaderQuestionText" style="margin-top:10px;">—</div>
+              <div class="options-grid" id="leaderOptionsGrid"></div>
+            </div>
+            <button class="btn-secondary" onclick="leaveRoom()">مغادرة الغرفة</button>
+          </div>
+        </section>
+      </div>
+
+      <!-- العمود الأيمن: طلبات الانضمام ولوحة الصدارة -->
+      <div>
+        <section id="admissionCard" class="card">
+          <div class="card-title">
+            <h2>طلبات الانضمام (Host Admission)</h2>
+            <span class="badge" id="pendingCount">0 طلب</span>
+          </div>
+          <div id="pendingList">
+            <p class="status-note">لا توجد طلبات معلقة حالياً.</p>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-title">
+            <h2>🏆 لوحة الصدارة الحية</h2>
+            <span class="badge" id="approvedCount">0 فريق</span>
+          </div>
+          <div id="leaderboardList">
+            <p class="status-note">لم ينضم أي فريق بعد. يمكنك إضافة فريق تجريبي أو التبديل إلى "قائد مجموعة".</p>
+          </div>
+          <div class="controls-row">
+            <button class="btn-secondary" onclick="addDemoTeam()">+ إضافة فريق تجريبي سريع</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+      {
+        q: "ما هو العنصر الكيميائي الذي رمزه الكيميائي Fe؟",
+        options: ["الذهب", "الحديد", "الفلور", "الفضة"],
+        correct: 1
+      },
+      {
+        q: "أي عضو في الجسم يُعد المسؤول الرئيسي عن ضخ الدم؟",
+        options: ["الكبد", "الرئة", "القلب", "الكلية"],
+        correct: 2
+      },
+      {
+        q: "كم عدد الكواكب في النظام الشمسي؟",
+        options: ["7 كواكب", "8 كواكب", "9 كواكب", "10 كواكب"],
+        correct: 1
+      },
+      {
+        q: "ما هي أسرع وسيلة لتنفيذ جولة سريعة في المسابقات المباشرة؟",
+        options: ["الإجابة الفورية قبل انتهاء الوقت", "الانتظار لنهاية العد التنازلي", "التخمين العشوائي بعد غلق السؤال", "تخطي السؤال"],
+        correct: 0
+      }
+    ];
+
+    const ROUND_SECONDS = 15;
+    const channel = new BroadcastChannel("live_quiz_room_v1");
+
+    let state = {
+      qIndex: 0,
+      phase: "idle", // idle | active | revealed
+      remaining: ROUND_SECONDS,
+      questionStartedAt: null,
+      pendingTeams: [],   // { id, name }
+      teams: [],          // { id, name, score, answeredQ: null, lastGain: 0 }
+      demoCounter: 1
+    };
+
+    let myTeamId = localStorage.getItem("my_quiz_team_id") || null;
+    let timerInterval = null;
+
+    function saveAndBroadcast() {
+      localStorage.setItem("live_quiz_state_v1", JSON.stringify(state));
+      channel.postMessage({ type: "STATE_SYNC", state });
+      renderAll();
+    }
+
+    function loadInitialState() {
+      const saved = localStorage.getItem("live_quiz_state_v1");
+      if (saved) {
+        try {
+          state = { ...state, ...JSON.parse(saved) };
+        } catch (e) {}
+      }
+      if (state.phase === "active" && state.questionStartedAt) {
+        const elapsed = (Date.now() - state.questionStartedAt) / 1000;
+        state.remaining = Math.max(0, +(ROUND_SECONDS - elapsed).toFixed(1));
+        startTimerTick();
+      }
+      renderAll();
+    }
+
+    channel.onmessage = (event) => {
+      if (event.data && event.data.type === "STATE_SYNC") {
+        state = event.data.state;
+        if (state.phase === "active") {
+          startTimerTick();
+        } else {
+          stopTimerTick();
+        }
+        renderAll();
+      }
+    };
+
+    function switchRole(role) {
+      const hostView = document.getElementById("hostView");
+      const leaderView = document.getElementById("leaderView");
+      const admissionCard = document.getElementById("admissionCard");
+      const tabHost = document.getElementById("tabHost");
+      const tabLeader = document.getElementById("tabLeader");
+
+      if (role === "host") {
+        hostView.classList.remove("hidden");
+        admissionCard.classList.remove("hidden");
+        leaderView.classList.add("hidden");
+        tabHost.className = "btn-primary";
+        tabLeader.className = "btn-secondary";
+      } else {
+        hostView.classList.add("hidden");
+        admissionCard.classList.add("hidden");
+        leaderView.classList.remove("hidden");
+        tabLeader.className = "btn-primary";
+        tabHost.className = "btn-secondary";
+      }
+      renderLeaderView();
+    }
+
+    function startTimerTick() {
+      stopTimerTick();
+      timerInterval = setInterval(() => {
+        if (!state.questionStartedAt || state.phase !== "active") {
+          stopTimerTick();
+          return;
+        }
+        const elapsed = (Date.now() - state.questionStartedAt) / 1000;
+        state.remaining = Math.max(0, +(ROUND_SECONDS - elapsed).toFixed(1));
+
+        if (state.remaining <= 0) {
+          state.phase = "revealed";
+          stopTimerTick();
+          saveAndBroadcast();
+        } else {
+          renderTimerOnly();
+          renderLeaderView();
+        }
+      }, 150);
+    }
+
+    function stopTimerTick() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function startQuestion() {
+      state.phase = "active";
+      state.remaining = ROUND_SECONDS;
+      state.questionStartedAt = Date.now();
+      state.teams.forEach(t => {
+        t.answeredQ = null;
+        t.lastGain = 0;
+      });
+      startTimerTick();
+      saveAndBroadcast();
+    }
+
+    function revealAnswer() {
+      state.phase = "revealed";
+      state.remaining = 0;
+      stopTimerTick();
+      saveAndBroadcast();
+    }
+
+    function nextQuestion() {
+      stopTimerTick();
+      state.qIndex = (state.qIndex + 1) % QUESTIONS.length;
+      state.phase = "idle";
+      state.remaining = ROUND_SECONDS;
+      state.questionStartedAt = null;
+      saveAndBroadcast();
+    }
+
+    function resetGame() {
+      stopTimerTick();
+      state.qIndex = 0;
+      state.phase = "idle";
+      state.remaining = ROUND_SECONDS;
+      state.questionStartedAt = null;
+      state.teams.forEach(t => {
+        t.score = 0;
+        t.answeredQ = null;
+        t.lastGain = 0;
+      });
+      saveAndBroadcast();
+    }
+
+    function requestJoin() {
+      const input = document.getElementById("teamNameInput");
+      const name = input.value.trim();
+      if (!name) return alert("اكتب اسم المجموعة أولاً");
+
+      const id = "team_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
+      myTeamId = id;
+      localStorage.setItem("my_quiz_team_id", myTeamId);
+
+      const alreadyPending = state.pendingTeams.some(p => p.id === id);
+      if (!alreadyPending) {
+        state.pendingTeams.push({ id, name });
+      }
+      input.value = "";
+      saveAndBroadcast();
+    }
+
+    function admitTeam(id) {
+      const idx = state.pendingTeams.findIndex(p => p.id === id);
+      if (idx === -1) return;
+      const team = state.pendingTeams.splice(idx, 1)[0];
+      state.teams.push({
+        id: team.id,
+        name: team.name,
+        score: 0,
+        answeredQ: null,
+        lastGain: 0
+      });
+      saveAndBroadcast();
+    }
+
+    function rejectTeam(id) {
+      state.pendingTeams = state.pendingTeams.filter(p => p.id !== id);
+      if (myTeamId === id) {
+        myTeamId = null;
+        localStorage.removeItem("my_quiz_team_id");
+      }
+      saveAndBroadcast();
+    }
+
+    function leaveRoom() {
+      if (myTeamId) {
+        state.pendingTeams = state.pendingTeams.filter(p => p.id !== myTeamId);
+        state.teams = state.teams.filter(t => t.id !== myTeamId);
+        localStorage.removeItem("my_quiz_team_id");
+        myTeamId = null;
+        saveAndBroadcast();
+      }
+    }
+
+    function addDemoTeam() {
+      const name = "فريق رقم " + state.demoCounter++;
+      state.teams.push({
+        id: "demo_" + Date.now() + "_" + state.demoCounter,
+        name,
+        score: 0,
+        answeredQ: null,
+        lastGain: 0
+      });
+      saveAndBroadcast();
+    }
+
+    function submitAnswer(optionIndex) {
+      if (!myTeamId || state.phase !== "active") return;
+      const team = state.teams.find(t => t.id === myTeamId);
+      if (!team || team.answeredQ === state.qIndex) return;
+
+      const qObj = QUESTIONS[state.qIndex];
+      team.answeredQ = state.qIndex;
+
+      if (optionIndex === qObj.correct) {
+        const speedRatio = Math.max(0.2, state.remaining / ROUND_SECONDS);
+        const gained = Math.round(400 + speedRatio * 600);
+        team.score += gained;
+        team.lastGain = gained;
+      } else {
+        team.lastGain = 0;
+      }
+
+      saveAndBroadcast();
+    }
+
+    function renderTimerOnly() {
+      const pct = Math.max(0, (state.remaining / ROUND_SECONDS) * 100);
+      document.getElementById("timerBar").style.width = pct + "%";
+      document.getElementById("timeLeftText").textContent = "الوقت: " + Math.ceil(state.remaining) + "ث";
+    }
+
+    function renderHostView() {
+      const qObj = QUESTIONS[state.qIndex];
+      document.getElementById("qCounter").textContent = `السؤال ${state.qIndex + 1} من ${QUESTIONS.length}`;
+      document.getElementById("hostQuestionText").textContent =
+        state.phase === "idle" ? "جاهز لبدء السؤال: " + qObj.q : qObj.q;
+
+      renderTimerOnly();
+
+      const grid = document.getElementById("hostOptionsGrid");
+      grid.innerHTML = "";
+      qObj.options.forEach((opt, i) => {
+        const div = document.createElement("div");
+        div.className = "option-btn";
+        if (state.phase === "revealed" && i === qObj.correct) {
+          div.classList.add("correct");
+        }
+        div.textContent = `${["أ", "ب", "ج", "د"][i] || i + 1}) ${opt}${state.phase === "revealed" && i === qObj.correct ? " ✓" : ""}`;
+        grid.appendChild(div);
+      });
+
+      const answeredCount = state.teams.filter(t => t.answeredQ === state.qIndex).length;
+      document.getElementById("hostStatus").textContent =
+        `حالة الجولة: ${state.phase === "active" ? "مفتوحة للإجابة" : state.phase === "revealed" ? "تم كشف الإجابة" : "في الانتظار"} | عدد الفرق المجيبة: ${answeredCount} من ${state.teams.length}`;
+    }
+
+    function renderLeaderView() {
+      const badge = document.getElementById("leaderAdmissionBadge");
+      const joinBox = document.getElementById("joinBox");
+      const gameBox = document.getElementById("leaderGameBox");
+
+      const pending = myTeamId ? state.pendingTeams.find(p => p.id === myTeamId) : null;
+      const approved = myTeamId ? state.teams.find(t => t.id === myTeamId) : null;
+
+      if (approved) {
+        badge.textContent = "مقبول داخل الغرفة";
+        joinBox.classList.add("hidden");
+        gameBox.classList.remove("hidden");
+
+        document.getElementById("leaderTeamTitle").textContent = "فريق: " + approved.name;
+        document.getElementById("leaderScoreText").textContent = approved.score + " نقطة";
+
+        const qObj = QUESTIONS[state.qIndex];
+        const alreadyAnswered = approved.answeredQ === state.qIndex;
+
+        document.getElementById("leaderQuestionText").textContent =
+          state.phase === "idle" ? "بانتظار إشارة المضيف..." : qObj.q;
+
+        if (state.phase === "active" && !alreadyAnswered) {
+          document.getElementById("leaderStateMsg").textContent =
+            `اختر إجابتك بسرعة! المتبقي ${Math.ceil(state.remaining)} ثانية`;
+        } else if (alreadyAnswered) {
+          document.getElementById("leaderStateMsg").textContent =
+            approved.lastGain > 0
+              ? `تم تسجيل إجابتك! ربحت +${approved.lastGain} نقطة`
+              : "تم تسجيل إجابتك — بانتظار كشف النتيجة";
+        } else if (state.phase === "revealed") {
+          document.getElementById("leaderStateMsg").textContent =
+            "انتهت الجولة — راجع لوحة الصدارة";
+        } else {
+          document.getElementById("leaderStateMsg").textContent =
+            "في انتظار بدء السؤال القادم...";
+        }
+
+        const grid = document.getElementById("leaderOptionsGrid");
+        grid.innerHTML = "";
+        qObj.options.forEach((opt, i) => {
+          const btn = document.createElement("button");
+          btn.className = "option-btn";
+          if (state.phase === "revealed" && i === qObj.correct) {
+            btn.classList.add("correct");
+          }
+          btn.textContent = `${["أ", "ب", "ج", "د"][i] || i + 1}) ${opt}`;
+          btn.disabled = state.phase !== "active" || alreadyAnswered;
+          btn.onclick = () => submitAnswer(i);
+          grid.appendChild(btn);
+        });
+      } else if (pending) {
+        badge.textContent = "بانتظار موافقة المضيف";
+        joinBox.classList.remove("hidden");
+        gameBox.classList.add("hidden");
+      } else {
+        badge.textContent = "غير منضم";
+        joinBox.classList.remove("hidden");
+        gameBox.classList.add("hidden");
+      }
+    }
+
+    function renderAdmissionAndLeaderboard() {
+      const pendingList = document.getElementById("pendingList");
+      document.getElementById("pendingCount").textContent = state.pendingTeams.length + " طلب";
+
+      if (state.pendingTeams.length === 0) {
+        pendingList.innerHTML = `<p class="status-note">لا توجد طلبات معلقة حالياً.</p>`;
+      } else {
+        pendingList.innerHTML = "";
+        state.pendingTeams.forEach(p => {
+          const item = document.createElement("div");
+          item.className = "list-item";
+          item.innerHTML = `
+            <strong>${p.name}</strong>
+            <div class="action-mini">
+              <button class="btn-success" onclick="admitTeam('${p.id}')">قبول</button>
+              <button class="btn-danger" onclick="rejectTeam('${p.id}')">رفض</button>
+            </div>
+          `;
+          pendingList.appendChild(item);
+        });
+      }
+
+      const sorted = [...state.teams].sort((a, b) => b.score - a.score);
+      const lb = document.getElementById("leaderboardList");
+      document.getElementById("approvedCount").textContent = sorted.length + " فريق";
+
+      if (sorted.length === 0) {
+        lb.innerHTML = `<p class="status-note">لم ينضم أي فريق بعد.</p>`;
+      } else {
+        lb.innerHTML = "";
+        sorted.forEach((team, idx) => {
+          const row = document.createElement("div");
+          row.className = "list-item";
+          const rankClass = idx === 0 ? "rank-1" : idx === 1 ? "rank-2" : idx === 2 ? "rank-3" : "";
+          const answeredBadge = team.answeredQ === state.qIndex ? " • أجاب" : "";
+          row.innerHTML = `
+            <div class="team-meta">
+              <div class="rank ${rankClass}">${idx + 1}</div>
+              <div>
+                <strong>${team.name}</strong>
+                <div class="status-note" style="margin:0;">${answeredBadge ? "أجاب في الجولة الحالية" : "لم يجب بعد"}</div>
+              </div>
+            </div>
+            <div class="score">${team.score} ن</div>
+          `;
+          lb.appendChild(row);
+        });
+      }
+    }
+
+    function renderAll() {
+      renderHostView();
+      renderLeaderView();
+      renderAdmissionAndLeaderboard();
+    }
+
+    loadInitialState();
+  </script>
+</body>
+</html>
